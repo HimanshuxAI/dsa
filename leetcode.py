@@ -1,7 +1,13 @@
-'''
+"""
+LeetCode solutions with reasoning.
 
+Each solution is the one I wrote while working the problem set in order —
+the comments record why it works, not just what it does. Run with:
 
-two sum #1
+    python3 leetcode.py
+"""
+
+# two sum #1
 
 
 def two_sum1(arr,x):
@@ -12,22 +18,22 @@ def two_sum1(arr,x):
         complement=x-arr[j]
         if complement in seen and seen[complement]!=j:
             return [j,seen[complement]]
-'''
 
 
-'''
-counting duplicate #217 
+
+
+# counting duplicate #217
 
 def containsduplicate(arr):
     return len(set(arr)) < len(arr)
 
 print(containsduplicate([1,2,1]))
 print(containsduplicate([1,2]))
-'''
 
 
 
-'''merge sorted array #88
+
+# merge sorted array #88
 
 
 def merge(nums1,m,nums2,n):
@@ -71,9 +77,9 @@ def merge(nums1,m,nums2,n):
 
 print(merge(nums1 = [1,2,3,0,0,0], m = 3, nums2 = [2,5,6], n = 3))
 
-'''
 
-'''
+
+
 #maximum subarray #53
 
 def find_max_crossing_subarray(nums,low,mid,high):
@@ -113,10 +119,10 @@ print(find_max_subarray([13,-3,-25,20,-3,-16,-23,18,20,-7,12,-5,-22,15,-4,7],0,1
 
 
 
-'''
 
 
-'''
+
+
 #53 same with Kadane's algorithm
 
 def maxSubArray(nums):
@@ -128,11 +134,11 @@ def maxSubArray(nums):
 
 
 print(maxSubArray([13,-3,-25,20,-3,-16,-23,18,20,-7,12,-5,-22,15,-4,7]))
-'''
 
 
-'''#121 best time to buy and sell stock:
-similar to kadane ' s algorithm 
+
+#121 best time to buy and sell stock:
+# similar to Kadane's algorithm 
 
 
 def maxProfit(prices):
@@ -142,10 +148,10 @@ def maxProfit(prices):
         best = max(best, cur)
     return best
 
-print(maxProfit([7,1,5,3,6,4]))'''
+print(maxProfit([7,1,5,3,6,4]))
 
 
-'''
+
 #169 majority elements
 
 
@@ -166,9 +172,9 @@ def majorityelement(nums):
 nums = [3, 2, 3]
 print(majorityelement(nums))
 
-'''
 
-'''
+
+
 # #50 pow(x,n)
 
 def pow(x,n):
@@ -191,4 +197,4 @@ x = -1
 n = 2147483647
 
 print(pow(x,n))
-'''
+

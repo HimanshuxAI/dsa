@@ -1,4 +1,14 @@
-'''def insertion(a):
+"""
+Implementations from CLRS — Introduction to Algorithms (3rd ed.).
+
+Insertion/merge/bubble/selection sort, linear and binary search, divide &
+conquer (maximum subarray, counting inversions), numerical methods and
+matrix multiplication (naive, recursive split, and Strassen). Run with:
+
+    python3 main.py
+"""
+
+def insertion(a):
     for i in range(1,len(a)):
        key = a[i]
        j=i-1
@@ -9,10 +19,10 @@
     print(a)
 
 
-insertion([31,41,59,26,41,58])'''
+insertion([31,41,59,26,41,58])
 
 
-'''
+
 
 def insertion_sort_decreasing(a):
     for i in range(1,len(a)):
@@ -26,8 +36,8 @@ def insertion_sort_decreasing(a):
 
 insertion_sort_decreasing([31,41,59,26,41,58])
 
-   '''
-'''
+   
+
 
 def linear_search(arr,target): 
     for i in range(len(arr)):
@@ -37,9 +47,9 @@ def linear_search(arr,target):
 
 linear_search([31,41,59,26,41,58],26)
 linear_search([31,41,59,26,41,58],0)
-'''
 
-'''
+
+
 def two_n_bit_add(a,b):
    n=len(a)
    c=[]*(n+1)
@@ -53,10 +63,10 @@ def two_n_bit_add(a,b):
 
 
 
-two_n_bit_add([1, 0, 0],[1, 1, 1])'''
+two_n_bit_add([1, 0, 0],[1, 1, 1])
 
 
-'''
+
 
 def selection_sort(a):
    for i in range(len(a)-1):
@@ -69,9 +79,9 @@ def selection_sort(a):
 
    print(a)
 
-selection_sort([31,41,59,26,41,58])'''
+selection_sort([31,41,59,26,41,58])
 
-'''
+
 
 def merge(A,p,q,r):
     n1=q-p+1
@@ -107,11 +117,11 @@ def merge_sort(A,p,r):
 
 
 num=[31,41,59,26,41,58]
-print(merge_sort(num,0,len(num)-1))'''
+print(merge_sort(num,0,len(num)-1))
 
 
 
-'''
+
 #without sentinels 
 
 def merge_sort(A):
@@ -150,9 +160,9 @@ def merge_sort(A):
 
 
 merge_sort([32,41,23,5,6,2,1])
-'''
 
-'''
+
+
 def merge_sort(a):
    if len(a)>1:
       mid = len(a)//2
@@ -184,8 +194,8 @@ def merge_sort(a):
 
          
 merge_sort([32,41,23,5,6,2,1])
-'''
-'''
+
+
 def binary_search(x,v):
     left=0
     right=len(x)-1
@@ -203,7 +213,7 @@ def binary_search(x,v):
         
 binary_search([1,2,3,5,6,7],3)
 binary_search([1,2,3,5,6,7],6)
-''''''
+
 
 def two_sum(a,x):
     seen={}
@@ -213,8 +223,8 @@ def two_sum(a,x):
         rest=x-a[j]
         if rest in seen and seen[rest] != j:
             return [j,seen[rest]]
-print(two_sum([4, 1, 2], 8))'''
-'''
+print(two_sum([4, 1, 2], 8))
+
 
 def bubble_sort(arr):
     n = len(arr)
@@ -227,17 +237,17 @@ def bubble_sort(arr):
         if not swapped:
             break
     return arr
-'''
 
-'''
+
+
 def horners_rule(x,a):
     y=0
     for c in a:
         y=c+x*y
     return y
 
-print(horners_rule(2,[1,2,3,4]))'''
-'''
+print(horners_rule(2,[1,2,3,4]))
+
 
 def inversion_count(arr):
     if len(arr) <= 1:
@@ -273,9 +283,9 @@ arr = [2, 4, 1, 3, 5]
 sorted_arr, total_inversions = inversion_count(arr)
 print(sorted_arr)
 print(total_inversions)  
-'''
 
-'''
+
+
 def inversion_count_small(x):
     inversion=0
     n=len(x)
@@ -285,13 +295,13 @@ def inversion_count_small(x):
                 inversion+=1
     return inversion
 
-print(inversion_count_small([2, 4, 1, 3, 5]))'''
+print(inversion_count_small([2, 4, 1, 3, 5]))
 
 
 
 
 
-'''
+
 
 #find maximum crossing subarray 
 
@@ -332,11 +342,11 @@ print(find_maximum_subarray([13,-3,-25,20,-3,-16,-23,18,20,-7,12,-5,-22,15,-4,7]
 
 
 
-'''
 
 
 
-'''
+
+
 # brute force in finding the maximum sum in subarray
 
 def brute_fr(num):
@@ -349,10 +359,10 @@ def brute_fr(num):
     return max_sum
 
 print(brute_fr([-2, 1, -3, 4, -1, 1, -5, 4]))
-'''
 
 
-'''
+
+
 #divide and conquer method
 
 
@@ -393,10 +403,10 @@ def maximum_subarray(nums,low,high):
 
 print(maximum_subarray([-2, -1, -3, -4, -1, -1, -5, -4],0,len([-2, -1, -3, -4, -1, -1, -5, -4])-1))
 
-'''
 
-'''
-non recursive and linear time algo method:
+
+
+# non recursive and linear time algo method:
 
 def lin(num):
     max_sum=float('-inf')
@@ -407,10 +417,10 @@ def lin(num):
     return max_sum
 
 print(lin([-2, -1, -3, -4, -1, -1, -5, -4]))
-'''
 
-'''
-now same "non recursive and linear time algo method:" with tracking the low and high 
+
+
+# now same "non recursive and linear time algo method:" with tracking the low and high 
 
 def lingo(nums):
     max_sum=float('-inf')
@@ -429,9 +439,9 @@ def lingo(nums):
             high=i
     return (low,high,max_sum)
 print(lingo([-2, 1, -3, 4, -1, 1, -5, 4]))
-'''
 
-'''
+
+
 # matrix multipl o n 3
 def mult(a,b):
     n=len(a)
@@ -447,36 +457,36 @@ A = [[1, 2], [3, 4]]
 B = [[5, 6],[7, 8]]
 
 print(mult(A,B))
-'''
 
 
-'''
+
+
 #square multiple matrix by recursive calling
 
 
 def add_matrix(a,b):
     n=len(a)
-    return [[a[i][j]+b[i][j] for i in range(n)]for j in range(n)]
+    return [[a[i][j]+b[i][j] for j in range(n)]for i in range(n)]
 
 def split_matrix(m):
     mid=len(m)//2
     a11=[row[:mid] for row in m[:mid]]
-    a12=[row[:mid] for row in m[mid:]]
+    a12=[row[mid:] for row in m[:mid]]
+    a21=[row[:mid] for row in m[mid:]]
     a22=[row[mid:] for row in m[mid:]]
-    a21=[row[mid:] for row in m[:mid]]
     return a11,a12,a21,a22
 
 def square_multiply_matrix_recurisvely(a,b):
     n=len(a)
     if n==1:
-        return [a[0][0]*b[0][0]]
+        return [[a[0][0]*b[0][0]]]
     a11,a12,a21,a22=split_matrix(a)
     b11,b12,b21,b22=split_matrix(b)
 
     c11=add_matrix(square_multiply_matrix_recurisvely(a11,b11),square_multiply_matrix_recurisvely(a12,b21))
     c12=add_matrix(square_multiply_matrix_recurisvely(a11,b12),square_multiply_matrix_recurisvely(a12,b22))
-    c21=add_matrix(square_multiply_matrix_recurisvely(a21,b11),square_multiply_matrix_recurisvely(a21,b21))
-    c22=add_matrix(square_multiply_matrix_recurisvely(a21,b12),square_multiply_matrix_recurisvely(a21,b22))
+    c21=add_matrix(square_multiply_matrix_recurisvely(a21,b11),square_multiply_matrix_recurisvely(a22,b21))
+    c22=add_matrix(square_multiply_matrix_recurisvely(a21,b12),square_multiply_matrix_recurisvely(a22,b22))
 
     c=[]
     for i in range(len(c11)):
@@ -489,10 +499,10 @@ A = [[1, 2], [3, 4]]
 B = [[5, 6], [7, 8]]
 print(square_multiply_matrix_recurisvely(A, B))
     
-'''
 
 
-''' 
+
+ 
 #strassen algorithm:  when n is an exact power of 2
 
 def add(a, b):
@@ -543,7 +553,7 @@ B = [[5, 6], [7, 8]]
 print(strassen(A, B)) 
 
 
-'''
+
 
 import numpy as np
 
